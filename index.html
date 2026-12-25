@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Vighnaharta AI | Business Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:#f5f7ff;
+}
+header{
+ padding:22px 18px;
+ background:#101a2c;
+ border-bottom:1px solid #26344b;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:#61e6a5}
+.status{font-size:12px;color:#61e6a5}
+main{max-width:850px;margin:auto;padding:22px 16px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#9caac0;font-size:14px;line-height:1.6}
+.section-title{margin:28px 0 14px;font-size:18px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#111d30;
+ border:1px solid #263751;
+ border-radius:15px;
+ padding:17px;
+ min-height:120px;
+ cursor:pointer;
+}
+.card:active{transform:scale(.98)}
+.icon{font-size:25px}
+.card h3{font-size:15px;margin:12px 0 7px}
+.card p{font-size:12px;color:#9caac0;line-height:1.5;margin:0}
+.panel{
+ display:none;
+ background:#111d30;
+ border:1px solid #30435e;
+ border-radius:16px;
+ padding:18px;
+ margin-top:20px;
+}
+.panel.active{display:block}
+button{
+ border:0;
+ background:#61e6a5;
+ color:#07140e;
+ border-radius:10px;
+ padding:12px 16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.back{background:#263751;color:white;margin-bottom:15px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #344761;
+ background:#091323;
+ color:white;
+ margin:10px 0;
+ font-size:14px;
+}
+textarea{min-height:110px;resize:vertical}
+.chat{
+ background:#091323;
+ padding:13px;
+ border-radius:10px;
+ min-height:100px;
+ margin:12px 0;
+ font-size:14px;
+ line-height:1.6;
+ white-space:pre-wrap;
+}
+footer{
+ text-align:center;
+ color:#718099;
+ font-size:12px;
+ padding:30px 10px;
+}
+@media(max-width:420px){
+ .grid{grid-template-columns:1fr}
+ h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ VIGHNAHARTA <span>AI</span></div>
+ <div class="status">● YOUR WORKSPACE</div>
+</header>
+
+<main>
+ <section id="home">
+  <h1>Your Business Command Center</h1>
+  <p class="subtitle">
+   Welcome to Vighnaharta AI. Your workspace for business growth,
+   website development, marketing, copywriting and client acquisition.
+  </p>
+
+  <h2 class="section-title">Your Workspaces</h2>
+
+  <div class="grid">
+   <div class="card" onclick="openPanel('assistant')">
+    <div class="icon">🤖</div>
+    <h3>AI Assistant</h3>
+    <p>Ask questions and plan your business.</p>
+   </div>
+
+   <div class="card" onclick="openPanel('website')">
+    <div class="icon">🌐</div>
+    <h3>Website Studio</h3>
+    <p>Plan websites and 3D web experiences.</p>
+   </div>
+
+   <div class="card" onclick="openPanel('clients')">
+    <div class="icon">🎯</div>
+    <h3>Client Finder</h3>
+    <p>Plan outreach to Pune and PCMC businesses.</p>
+   </div>
+
+   <div class="card" onclick="openPanel('marketing')">
+    <div class="icon">📈</div>
+    <h3>Marketing Studio</h3>
+    <p>Campaign ideas, ads and social media plans.</p>
+   </div>
+
+   <div class="card" onclick="openPanel('copywriting')">
+    <div class="icon">✍️</div>
+    <h3>Copywriting Studio</h3>
+    <p>Write sales copy, captions and emails.</p>
+   </div>
+
+   <div class="card" onclick="openPanel('projects')">
+    <div class="icon">📋</div>
+    <h3>Project Manager</h3>
+    <p>Organise your work and daily tasks.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="assistant" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>🤖 AI Assistant</h2>
+  <p class="subtitle">Your business assistant demo.</p>
+  <div id="chat" class="chat">Hello! Welcome to Vighnaharta AI. How can I help with your business today?</div>
+  <textarea id="question" placeholder="Type your business question..."></textarea>
+  <button onclick="sendMessage()">Send message</button>
+  <p class="subtitle">Demo mode: real AI connection is not set up yet.</p>
+ </section>
+
+ <section id="website" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>🌐 Website Studio</h2>
+  <p class="subtitle">Plan your next website project.</p>
+  <input id="webtype" placeholder="Business type, e.g. real estate">
+  <textarea id="webdetails" placeholder="Describe the website you want..."></textarea>
+  <button onclick="makePlan('webtype','webdetails','webresult')">Create website brief</button>
+  <div id="webresult" class="chat">Your website brief will appear here.</div>
+ </section>
+
+ <section id="clients" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>🎯 Client Finder</h2>
+  <p class="subtitle">Prepare a local client prospecting plan.</p>
+  <input id="industry" placeholder="Industry, e.g. restaurants">
+  <input id="area" placeholder="Location, e.g. Pune or PCMC">
+  <button onclick="makePlan('industry','area','clientresult')">Create prospecting plan</button>
+  <div id="clientresult" class="chat">Your client plan will appear here.</div>
+ </section>
+
+ <section id="marketing" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>📈 Marketing Studio</h2>
+  <p class="subtitle">Create a simple marketing campaign brief.</p>
+  <input id="product" placeholder="Product or service">
+  <input id="audience" placeholder="Target customers">
+  <button onclick="makePlan('product','audience','marketingresult')">Create campaign brief</button>
+  <div id="marketingresult" class="chat">Your campaign brief will appear here.</div>
+ </section>
+
+ <section id="copywriting" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>✍️ Copywriting Studio</h2>
+  <p class="subtitle">Prepare a copywriting brief.</p>
+  <input id="copyproduct" placeholder="What are you selling?">
+  <input id="copyplatform" placeholder="Platform, e.g. Instagram">
+  <button onclick="makePlan('copyproduct','copyplatform','copyresult')">Create copy brief</button>
+  <div id="copyresult" class="chat">Your copywriting brief will appear here.</div>
+ </section>
+
+ <section id="projects" class="panel">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2>📋 Project Manager</h2>
+  <p class="subtitle">Add tasks to your daily work list.</p>
+  <input id="task" placeholder="Enter a task">
+  <button onclick="addTask()">Add task</button>
+  <div id="tasklist" class="chat">Your tasks will appear here.</div>
+ </section>
+</main>
+
+<footer>
+ Vighnaharta AI · Built for Vighnaharta Agency<br>
+ Pune, Maharashtra, India
+</footer>
+
+<script>
+function openPanel(id){
+ document.getElementById('home').style.display='none';
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function goHome(){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById('home').style.display='block';
+ window.scrollTo(0,0);
+}
+function sendMessage(){
+ const q=document.getElementById('question');
+ const chat=document.getElementById('chat');
+ if(!q.value.trim())return;
+ chat.textContent+='\\n\\nYou: '+q.value+
+ '\\n\\nVighnaharta AI: This is currently a frontend demo. Your question is ready, but a real AI service must be connected to generate an intelligent answer.';
+ q.value='';
+}
+function makePlan(a,b,result){
+ const first=document.getElementById(a).value.trim();
+ const second=document.getElementById(b).value.trim();
+ if(!first||!second){alert('Please fill in both boxes.');return;}
+ document.getElementById(result).textContent=
+ 'PROJECT BRIEF\\n\\nMain details: '+first+
+ '\\nAdditional details: '+second+
+ '\\n\\nNext steps:\\n1. Research the target market.\\n2. Define the customer problem.\\n3. Prepare the offer.\\n4. Create a plan and review it before taking action.';
+}
+function addTask(){
+ const input=document.getElementById('task');
+ if(!input.value.trim())return;
+ const list=document.getElementById('tasklist');
+ const item=document.createElement('div');
+ item.style.padding='9px 0';
+ item.style.borderBottom='1px solid #344761';
+ const check=document.createElement('input');
+ check.type='checkbox';
+ check.style.width='auto';
+ check.style.marginRight='10px';
+ const label=document.createElement('span');
+ label.textContent=input.value;
+ check.addEventListener('change',()=>{label.style.textDecoration=check.checked?'line-through':'none';});
+ item.appendChild(check);
+ item.appendChild(label);
+ list.appendChild(item);
+ input.value='';
+}
+</script>
+</body>
+</html>
